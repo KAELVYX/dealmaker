@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dealmaker: negotiate against an AI that taught itself</title>
+<meta name="description" content="A negotiating AI that learns by bargaining against itself in your browser. Watch it train, then try to close a deal against it.">
+<meta name="theme-color" content="#0b1c4f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1c4f'/><path d='M4 13h9v6H4z' fill='%239fd0ff'/><path d='M19 13h9v6h-9z' fill='%23ffb27d'/></svg>">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@5.3.1/files/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="intro">
+<header>
+  <a class="name" href="./">Dealmaker</a>
+  <nav>
+    <a href="https://github.com/KAELVYX/dealmaker/blob/main/HOW_IT_WORKS.md">How it works</a>
+    <a href="https://github.com/KAELVYX/dealmaker">Code</a>
+  </nav>
+</header>
+
+<main>
+  <section class="words" aria-live="polite">
+    <h1 id="title">This AI has never made a deal</h1>
+    <p id="lead">It knows the rules of haggling and nothing else. Train it, and it will bargain against itself until it is hard to beat. Then sell it something.</p>
+  </section>
+
+  <section class="table" aria-label="Negotiating table">
+    <div class="prices">
+      <div class="price buyer"><span class="who" id="buyerName">Buyer offers</span><output class="num" id="bid">?</output></div>
+      <div class="price seller"><span class="who" id="sellerName">Seller asks</span><output class="num" id="ask">?</output></div>
+    </div>
+
+    <div class="mind">
+      <p id="mindLabel"></p>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="rail" id="rail">
+      <div class="fill buyer"></div>
+      <div class="fill seller"></div>
+      <div class="limit mine" id="mine"><span></span></div>
+      <div class="limit theirs" id="theirs"><span></span></div>
+      <input type="range" id="slider" min="0" max="12" step="1" value="8" aria-label="Your price">
+      <div class="puck" id="puck" aria-hidden="true"></div>
+    </div>
+    <div class="scale" id="scale" aria-hidden="true"></div>
+  </section>
+
+  <section class="controls" id="controls"></section>
+
+  <section class="review" id="review" hidden>
+    <h2>Your moves, graded</h2>
+    <ol id="moves"></ol>
+    <p id="tally"></p>
+  </section>
+</main>
+
+<footer><p>Runs entirely on your device. Built by <a href="https://github.com/KAELVYX">Sarim Imran</a>.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
